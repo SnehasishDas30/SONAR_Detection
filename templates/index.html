@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rock and Mine Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow-x: hidden;
+        font-family: 'Segoe UI', sans-serif;
+      }
+
+      .video-bg {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -2;
+        object-fit: cover;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: -1;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        padding-top: 20px;
+        text-align: center;
+      }
+
+      .logo-video {
+        width: 140px;
+        height: auto;
+        margin: 0 auto 10px;
+        display: block;
+      }
+
+      .hero-text {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #ffffff;
+        padding: 0 20px;
+      }
+
+      .form-box {
+        max-width: 600px;
+        margin: auto;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 30px;
+        border-radius: 10px;
+        animation: popUp 1s ease-in-out;
+      }
+
+      .form-control {
+        background-color: #000000;
+        color: #39ff14;
+        border: none;
+      }
+
+      .form-control::placeholder {
+        color: #39ff14;
+        opacity: 0.7;
+      }
+
+      .card {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      @keyframes popUp {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        .footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 8px 0; /* Low height */
+
+        color: #39ff14; /* Neon green text */
+        font-size: 0.9rem;
+        text-align: center;
+        z-index: 10;
+        }
+      }
+
+
+    </style>
+  </head>
+  <body>
+
+    <!-- Background video -->
+    <video autoplay muted loop class="video-bg">
+      <source src="{{ url_for('static', filename='background1.mp4') }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="container content">
+      <!-- Top Logo -->
+      <video class="logo-video" autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='logo2.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Hero Banner -->
+        <div class="hero-text">
+          Rock's and Mine's Prediction using SONAR System Model
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-box">
+        <form action="/prediction" method="POST">
+          <div class="mb-3 text-start">
+            <label for="sonarInput" class="form-label">Input All SONAR Signals From Submarines</label>
+            <input type="text" name="Check" class="form-control" id="sonarInput" placeholder="Enter comma-separated values...">
+          </div>
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </form>
+      </div>
+
+      <!-- Prediction Result -->
+      {% if message %}
+        {% for i in message %}
+          {% if i == "Mine's" %}
+            <div class="card mt-4 mx-auto" style="width: 18rem;">
+              <img src="{{ url_for('static', filename='Mine.jpeg') }}" class="card-img-top" alt="Mine image">
+              <div class="card-body">
+                <h5 class="card-title">Mine's</h5>
+                <p class="card-text">This object is detected as a mine based on the SONAR signals...A naval mine is an explosive device placed in the water to damage or destroy surface ships or submarines. Mines can be:
+                  Moored mines: anchored to the seabed.
+                  Drifting mines: free-floating.
+                  Bottom mines: rest on the seabed.</p>
+              </div>
+            </div>
+          {% else %}
+            <div class="card mt-4 mx-auto" style="width: 18rem;">
+              <img src="{{ url_for('static', filename='Rocks.jpeg') }}" class="card-img-top" alt="Rock image">
+              <div class="card-body">
+                <h5 class="card-title">Rock's</h5>
+                <p class="card-text">This object is detected as a rock based on the SONAR signals...rocks, often to:
+                  Prevent collisions with submerged rocks.
+                  Classify seafloor types.
+                  Distinguish rocks from mines or other artificial objects.</p>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+   <!-- Footer -->
+<footer class="position-fixed bottom-0 start-0 p-3" style="font-size: 0.9rem; background: none; width: 100%; z-index: 10; color: #39ff14;">
+  <div class="text-start">
+    <strong>Project:</strong> Rock vs Mine Detection using SONAR System in Submarine.<br>
+    <strong>Developed by:</strong> Snehasish Das and Parthajit Banik<br>
+    © 2025-2026, Inc or its affiliates.<br>
+    This is a machine learning project 2025®
+  </div>
+</footer>
+
+
+
+</body>
+</html>
